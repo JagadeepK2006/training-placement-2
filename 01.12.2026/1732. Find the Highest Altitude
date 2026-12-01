@@ -1,0 +1,13 @@
+class Solution {
+    public int largestAltitude(int[] gain) {
+    int altitudes = 0;
+    int highest = 0;
+    for(int i = 0;i < gain.length;i++){
+        altitudes = altitudes + gain[i];
+        if(altitudes > highest){
+            highest = altitudes;
+        }
+    }
+    return highest;
+    }
+}
