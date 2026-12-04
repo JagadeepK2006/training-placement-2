@@ -1,0 +1,21 @@
+class Solution {
+    public int[] shuffle(int[] nums, int n) {
+        int[] a = new int[n];
+        int[] b = new int[n];
+        int[] c = new int[nums.length];
+        for(int i=0;i<n;i++){
+            a[i] = nums[i];
+        }
+        int count=0;
+        for(int i=n;i<nums.length;i++){
+            b[count] = nums[i];
+            count++;
+        }
+        int index = 0;
+        for(int i=0;i<n;i++){
+            c[index++] = a[i];
+            c[index++]=b[i];
+        }
+        return c;
+    }
+}
