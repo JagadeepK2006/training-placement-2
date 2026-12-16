@@ -1,0 +1,32 @@
+class Solution {
+    public List<Integer> findMissingElements(int[] nums) {
+        int min = nums[0];
+        int max = nums[0];
+        for (int i = 0; i < nums.length; i++) {
+            if (nums[i] > max) {
+                max = nums[i];
+            }
+            if (nums[i] < min) {
+                min = nums[i];
+            }
+        }
+
+        List<Integer> result = new ArrayList<>();
+        for (int j = min; j <= max; j++) {
+            boolean found = false;
+
+            for (int i = 0; i < nums.length; i++) {
+                if (nums[i] == j) {
+                    found = true;
+                    break;
+                }
+            }
+
+            if (found == false) {
+                result.add(j);
+            }
+        }
+
+        return result;
+    }
+}
