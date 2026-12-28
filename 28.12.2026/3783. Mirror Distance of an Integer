@@ -1,0 +1,21 @@
+class Solution {
+    public int mirrorDistance(int n) {
+        if(n>=10){
+        int org =n;
+        int rev=0;
+        while(n>0){
+        int a = n%10;
+        n=n/10;
+        rev=rev*10 + a;
+        }
+        int ans=org - rev;
+        if(ans<0){
+            ans = ans*-1;
+        }
+        return ans;
+        }
+        else{
+            return 0;
+            }
+    }
+}
